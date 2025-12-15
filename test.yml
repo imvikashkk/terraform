@@ -1,0 +1,16 @@
+st:
+  stundents:
+    -name: 'Vikash'
+    age: 22
+    passed: true
+    subjects:
+      - true
+      - English
+      - Sanskrit
+      - Science
+    marks:
+      Math: 20
+      English: 25
+
+  -name: 'Sakshi'
+  age: 21

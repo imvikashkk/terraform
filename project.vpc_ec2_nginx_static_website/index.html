@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terraform Deployed Server</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .info-section {
+            margin: 30px 0;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+
+        .info-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .info-card p {
+            color: #666;
+            font-size: 1.1em;
+            word-break: break-all;
+            margin: 5px 0;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .tech-badge {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            color: #666;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Server Deployed Successfully!</h1>
+            <p>Infrastructure as Code with Terraform</p>
+            <span class="status-badge">✓ Active</span>
+        </div>
+
+        <div class="info-section">
+            <div class="info-card">
+                <h3>🌐 Public IP Address</h3>
+                <p>
+                    <span class="info-label">IP:</span>
+                    <span id="publicIP">Loading...</span>
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>🖥️ Server Information</h3>
+                <p>
+                    <span class="info-label">Hostname:</span>
+                    <span id="hostname">Loading...</span>
+                </p>
+                <p>
+                    <span class="info-label">Platform:</span>
+                    <span id="platform">Loading...</span>
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>🏗️ VPC Architecture</h3>
+                <p><span class="info-label">VPC:</span> Custom VPC Created</p>
+                <p><span class="info-label">Subnets:</span> 2 Public + 2 Private (Multi-AZ)</p>
+                <p><span class="info-label">Internet Gateway:</span> Attached to Public Subnets</p>
+                <p><span class="info-label">NAT Gateway:</span> Elastic IP Configured & Attached to Private Subnet</p>
+            </div>
+
+            <div class="info-card">
+                <h3>⚙️ Web Server</h3>
+                <p><span class="info-label">Server:</span> Nginx</p>
+                <p><span class="info-label">Protocol:</span> HTTP</p>
+                <p><span class="info-label">Port:</span> 80</p>
+            </div>
+
+            <div class="info-card">
+                <h3>📅 Deployment Info</h3>
+                <p>
+                    <span class="info-label">Date:</span> <span id="deployDate"></span>
+                </p>
+                <p>
+                    <span class="info-label">Time:</span> <span id="deployTime"></span>
+                </p>
+            </div>
+        </div>
+
+        <div class="tech-stack">
+            <span class="tech-badge">🔧 Terraform</span>
+            <span class="tech-badge">☁️ AWS EC2</span>
+            <span class="tech-badge">🔒 VPC</span>
+            <span class="tech-badge">🌐 Internet Gatway</span>
+            <span class="tech-badge">📡 NAT Gateway</span>
+            <span class="tech-badge">🆖 Nginx</span>
+        </div>
+
+        <div class="footer">
+            <p>Deployed via Terraform | Powered by Nginx</p>
+            <p style="margin-top: 10px; font-size: 0.9em">
+                Infrastructure provisioned automatically
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Get current date and time
+        const now = new Date();
+        document.getElementById('deployDate').textContent =
+            now.toLocaleDateString('en-IN');
+        document.getElementById('deployTime').textContent =
+            now.toLocaleTimeString('en-IN');
+
+        // Get hostname and platform
+        document.getElementById('hostname').textContent =
+            window.location.hostname || 'localhost';
+        document.getElementById('platform').textContent =
+            navigator.platform || 'Unknown';
+
+        // Fetch public IP
+        fetch('https://api.ipify.org?format=json')
+            .then((response) => response.json())
+            .then((data) => {
+                document.getElementById('publicIP').textContent = data.ip;
+            })
+            .catch((error) => {
+                // Fallback to showing the hostname IP
+                document.getElementById('publicIP').textContent =
+                    window.location.hostname || 'Unable to fetch';
+            });
+    </script>
+</body>
+
+</html>

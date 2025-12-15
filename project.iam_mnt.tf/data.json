@@ -1,0 +1,12 @@
+{
+  "users": [
+    {
+      "username": "raju",
+      "role": "admin"
+    },
+    {
+      "username": "vikku",
+      "role": "me"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+users:
+  - username: raju
+    access_policies: [AmazonEC2FullAccess]
+  - username: sham
+    access_policies: [AmazonS3ReadOnlyAccess]
+  - username: baburao
+    access_policies: [AmazonS3ReadOnlyAccess, AmazonEC2FullAccess]
